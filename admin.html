@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - إدارة المنتجات</title>
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+    <div class="container" style="display: none;"> <div id="main-view">
+            <div class="main-view-header">
+                <h2>إدارة المنتجات</h2>
+                <button id="add-product-btn" class="add-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512"><path fill="currentColor" d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/></svg>
+                    إضافة منتج جديد
+                </button>
+                <button id="logout-button" class="logout-btn">تسجيل الخروج</button>
+            </div>
+
+            <input type="search" id="admin-product-search" placeholder="ابحث في المنتجات الحالية...">
+            <hr>
+            <div id="products-list">
+                </div>
+        </div>
+
+        <div id="form-view" style="display: none;">
+            <h2 id="form-title">إضافة منتج جديد</h2>
+
+            <form id="product-form">
+                <input type="hidden" id="product-id" value="">
+
+                <label for="product-name">اسم المنتج:</label>
+                <input type="text" id="product-name" placeholder="اسم المنتج" required>
+
+                <label for="product-description">الوصف القصير (للمعاينة):</label>
+                <textarea id="product-description" placeholder="وصف المنتج (القصير)" required></textarea>
+
+                <label for="product-long-description">الوصف الطويل (لصفحة المنتج ومحركات البحث):</label>
+                <textarea id="product-long-description" placeholder="وصف المنتج الطويل" rows="5"></textarea>
+
+                <label for="product-price">السعر:</label>
+                <input type="number" id="product-price" placeholder="سعر المنتج (مثال: 199.99)" step="any" required>
+
+                <label for="product-category">التصنيف:</label>
+                <input type="text" id="product-category" placeholder="تصنيف المنتج (مثال: ملابس, إلكترونيات)">
+
+                <div id="current-images-container" style="display: none;">
+                    <label>الصور الحالية (اضغط ✕ لحذف الصورة):</label>
+                    <div id="current-images-preview"></div>
+                </div>
+
+                <label for="product-media">إضافة صور جديدة (يمكنك اختيار أكثر من ملف):</label>
+                <input type="file" id="product-media" accept="image/*,video/*" multiple>
+
+                <label for="media-description">وصف الصور (اختياري):</label>
+                <textarea id="media-description" placeholder="وصف مختصر للصور (لتحسين SEO)"></textarea>
+
+                <div class="form-buttons">
+                    <button type="submit" id="submit-button">حفظ المنتج</button>
+                    <button type="button" id="cancel-form-btn" class="cancel-btn">إلغاء</button>
+                </div>
+            </form>
+        </div>
+
+    </div> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+/* admin-style.css - (النسخة النهائية الكاملة - واجهة مقسمة) */
+
+/* --- 1. تنسيقات أساسية --- */
+body {
+    font-family: Tahoma, sans-serif;
+    margin: 0; /* إزالة الهامش الافتراضي */
+    background-color: #f4f4f4;
+    direction: rtl;
+}
+
+.container {
+    max-width: 900px; /* زيادة العرض قليلاً */
+    margin: 20px auto; /* إضافة هامش علوي وسفلي */
+    background: white;
+    padding: 25px; /* زيادة الحشو الداخلي */
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* --- 2. تنسيقات الواجهة الرئيسية (#main-view) --- */
+.main-view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.main-view-header h2 {
+    margin: 0; /* إزالة الهامش الافتراضي للعنوان */
+    font-size: 1.8em;
+    color: #333;
+}
+
+/* زر إضافة منتج جديد */
+.add-btn {
+    background-color: #008080;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-family: inherit; /* استخدام نفس خط الصفحة */
+    transition: background-color 0.3s;
+    display: inline-flex; /* لمحاذاة الأيقونة والنص */
+    align-items: center;
+    gap: 8px; /* مسافة بين الأيقونة والنص */
+}
+.add-btn svg { /* تنسيق أيقونة الزائد */
+    height: 1em;
+}
+
+.add-btn:hover {
+    background-color: #006666;
+}
+
+/* زر تسجيل الخروج */
+.logout-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-family: inherit;
+    transition: background-color 0.3s;
+}
+.logout-btn:hover {
+    background-color: #c82333;
+}
+
+/* حقل البحث الخاص بالأدمن */
+#admin-product-search {
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: inherit;
+}
+#admin-product-search:focus {
+     border-color: #008080;
+     outline: none;
+     box-shadow: 0 0 5px rgba(0, 128, 128, 0.2);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 20px 0;
+}
+
+
+/* --- 3. تنسيقات قسم الفورم (#form-view) --- */
+/* (مخفي افتراضياً بواسطة style="display: none;" في HTML) */
+#form-view h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+input[type="file"],
+button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px; /* زيادة المسافة قليلاً */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit; /* استخدام نفس الخط */
+    font-size: 1em;
+}
+textarea {
+    min-height: 80px; /* تحديد ارتفاع أدنى لمربعات النص */
+}
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+
+/* تنسيق أزرار الفورم (حفظ وإلغاء) */
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px; /* مسافة فوق الأزرار */
+}
+.form-buttons button {
+    flex: 1; /* جعل الزرين يأخذان نفس العرض */
+    padding: 12px; /* زيادة حجم الأزرار قليلاً */
+}
+
+button[type="submit"] {
+    background-color: #008080;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+button[type="submit"]:hover:not(:disabled) { background-color: #006666; }
+button[type="submit"]:disabled { background-color: #cccccc; cursor: not-allowed; }
+
+.cancel-btn { /* زر الإلغاء */
+    background-color: #aaa;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.cancel-btn:hover:not(:disabled) {
+    background-color: #888;
+}
+.cancel-btn:disabled {
+     background-color: #cccccc; cursor: not-allowed;
+}
+
+
+/* --- 4. ستايلات حاوية تعديل الصور (تبقى كما هي) --- */
+#current-images-container {
+    /* display: none; (يتم التحكم به الآن بالجافاسكريبت) */
+    margin-bottom: 15px;
+}
+#current-images-preview {
+    display: flex; flex-wrap: wrap; gap: 10px; border: 1px solid #ddd; padding: 10px; border-radius: 4px; background-color: #f9f9f9;
+}
+.image-preview-container { position: relative; width: 100px; height: 100px; }
+.image-preview-container img, .image-preview-container video { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.delete-image-btn { position: absolute; top: -5px; left: -5px; background-color: #dc3545; color: white; border: none; border-radius: 50%; width: 25px; height: 25px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; padding-bottom: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+.delete-image-btn:hover { background-color: #c82333; }
+/* --- نهاية ستايلات تعديل الصور --- */
+
+
+/* --- 5. ستايلات قائمة المنتجات (للمعاينة بالأسفل) --- */
+/* (هذه التنسيقات لم تتغير كثيراً عن النسخة السابقة) */
+.product {
+    border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 6px; background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: grid; /* استخدام grid لتنسيق أفضل */
+    grid-template-columns: 100px 1fr auto; /* عمود للصورة، عمود للمعلومات، عمود للأزرار */
+    gap: 15px;
+    align-items: center; /* محاذاة رأسية */
+}
+.product img, .product video {
+    width: 100px; /* عرض ثابت للصورة المصغرة */
+    height: 80px; /* ارتفاع ثابت */
+    object-fit: cover; /* قص الصورة لتناسب */
+    border-radius: 4px;
+    margin: 0; /* إزالة الهامش */
+}
+.product h3 { color: #333; border-bottom: none; padding-bottom: 0; font-size: 1.1em; margin: 0 0 5px 0; }
+.product p { font-size: 0.9em; color: #666; margin: 0 0 5px 0; line-height: 1.4; }
+.product .price { font-size: 1em; color: #007700; font-weight: bold; margin: 0; text-align: right;}
+.product-controls { margin: 0; display: flex; flex-direction: column; gap: 8px; /* أزرار فوق بعض */ align-items: flex-end; /* محاذاة الأزرار لليسار */ }
+.product-controls button { width: 80px; /* عرض ثابت للأزرار */ padding: 5px 10px; font-size: 13px; color: white; border: none; cursor: pointer; border-radius: 4px; }
+.edit-btn { background-color: #007bff; }
+.delete-btn { background-color: #dc3545; }
+
+/* تنسيق اسم التصنيف في القائمة */
+.product-category-admin {
+    font-weight: normal; /* تمييز عن النص العادي */
+}
+
+/* --- 6. تنسيق متجاوب لصفحة الأدمن (اختياري) --- */
+@media (max-width: 600px) {
+    .main-view-header {
+        flex-direction: column; /* العناصر فوق بعض */
+        align-items: stretch; /* جعل العناصر تأخذ العرض الكامل */
+        gap: 10px; /* مسافة بين العناصر */
+    }
+     .main-view-header h2 {
+        text-align: center; /* توسيط العنوان */
+    }
+    .logout-btn {
+        width: 100%; /* زر تسجيل الخروج يأخذ العرض الكامل */
+    }
+    .add-btn {
+        width: 100%; /* زر الإضافة يأخذ العرض الكامل */
+        justify-content: center; /* توسيط محتوى الزر */
+    }
+
+    .product {
+        grid-template-columns: 1fr; /* عمود واحد للمنتج */
+        text-align: center; /* توسيط المحتوى */
+    }
+    .product img, .product video {
+        margin: 0 auto 10px auto; /* توسيط الصورة */
+    }
+    .product-controls {
+        flex-direction: row; /* أزرار بجانب بعض */
+        justify-content: center; /* توسيط الأزرار */
+        align-items: center;
+        margin-top: 10px;
+    }
+     .product-controls button {
+        width: auto; /* عرض تلقائي للأزرار */
+     }
+
+     .form-buttons {
+         flex-direction: column; /* أزرار الفورم فوق بعض */
+     }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول الأدمن</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; display: grid; place-items: center; min-height: 90vh; background-color: #f4f4f4; }
+        .container { width: 350px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input[type="email"], input[type="password"], button { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #008080; color: white; cursor: pointer; }
+        #error-msg { color: #dc3545; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>تسجيل دخول لوحة التحكم</h2>
+        <form id="login-form">
+            <input type="email" id="login-email" placeholder="البريد الإلكتروني" required>
+            <input type="password" id="login-password" placeholder="كلمة المرور" required>
+            <button type="submit">دخول</button>
+            <p id="error-msg" style="display: none;"></p>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="login.js"></script>
+</body>
+</html>

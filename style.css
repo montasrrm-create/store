@@ -1,0 +1,454 @@
+/* style.css - (النسخة النهائية الكاملة - مع كل التعديلات) */
+
+/* --- 1. استيراد الخط وتنسيقات أساسية --- */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', Tahoma, sans-serif;
+    margin: 0;
+    background-color: #f8f9fa;
+    color: #333;
+    direction: rtl;
+}
+
+.container {
+    width: 100%; /* جعل الحاوية تأخذ العرض الكامل */
+    margin: auto;
+    background: #ffffff;
+    padding: 25px 5%; /* 5% padding على اليمين واليسار */
+    border-radius: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* --- 2. تنسيق الهيدر والنافبار --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 25px;
+    max-width: 1200px; /* تحديد أقصى عرض لمحتوى الهيدر */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.logo {
+    max-width: 150px;
+    height: auto;
+    transition: opacity 0.3s;
+}
+.logo:hover {
+    opacity: 0.8;
+}
+
+/* تنسيق حقل بحث المنتجات */
+.search-container {
+    flex-grow: 1;
+    margin: 0 20px;
+}
+
+#product-search {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 20px;
+    font-size: 16px;
+    font-family: 'Cairo', Tahoma, sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#product-search:focus {
+    border-color: #008080;
+    box-shadow: 0 0 5px rgba(0, 128, 128, 0.3);
+    outline: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #212529;
+    font-weight: 700;
+    font-size: 17px;
+    transition: color 0.3s;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a.active {
+    color: #008080;
+    border-bottom-color: #008080;
+}
+
+/* --- تنسيق فلتر التصنيف (Checkbox - نسخة أفقية) --- */
+.category-filter-container {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    border: 1px solid #e9ecef;
+}
+
+.category-filter-container h4 {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: #333;
+}
+
+/* حقل البحث الخاص بالتصنيفات */
+#category-search {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: 'Cairo', Tahoma, sans-serif;
+    margin-bottom: 15px;
+}
+#category-search:focus {
+    border-color: #008080;
+    box-shadow: 0 0 4px rgba(0, 128, 128, 0.2);
+    outline: none;
+}
+
+
+/* حاوية مربعات الاختيار */
+.category-checkbox-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-height: 100px; /* تحديد ارتفاع أقصى */
+    overflow-y: auto; /* إضافة شريط تمرير رأسي إذا لزم الأمر */
+    border: 1px solid #e9ecef;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+/* تنسيق كل عنصر */
+.category-item {
+    white-space: nowrap;
+}
+
+.category-item label {
+    margin-right: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #212529;
+}
+.category-item input[type="checkbox"] {
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* تخصيص شكل التشيك بوكس */
+.category-item input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none; background-color: #fff; border: 1px solid #ccc; width: 15px; height: 15px; border-radius: 3px; position: relative; top: 1px;
+}
+.category-item input[type="checkbox"]:checked { background-color: #008080; border-color: #008080; }
+.category-item input[type="checkbox"]:checked::after { content: '\2713'; font-size: 11px; color: white; position: absolute; left: 3px; top: 0px; }
+/* --- نهاية تنسيق الفلتر --- */
+
+
+h2 {
+    text-align: center;
+    font-size: 2em;
+    color: #212529;
+    margin-bottom: 25px;
+}
+
+/* --- 3. تنسيق شبكة المنتجات --- */
+#products-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* --- 4. تنسيق كارت المنتج --- */
+.product {
+    border: 1px solid #e9ecef;
+    padding: 0;
+    margin-bottom: 0;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.07);
+}
+
+/* --- 5. تنسيق Swiper داخل الكارت --- */
+.product-card-swiper {
+    width: 100%;
+    height: 200px;
+    background-color: #f0f0f0;
+}
+
+.product-card-swiper .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f0f0;
+}
+
+.product-card-swiper img,
+.product-card-swiper video {
+    display: block;
+    object-fit: contain; /* لعرض الصورة كاملة */
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+}
+
+.product-card-swiper .swiper-pagination {
+    bottom: 6px;
+}
+.product-card-swiper .swiper-pagination-bullet {
+    background-color: rgba(0, 0, 0, 0.4);
+    opacity: 1;
+}
+.product-card-swiper .swiper-pagination-bullet-active {
+    background-color: #008080;
+}
+
+/* --- 6. تنسيق محتوى كارت المنتج --- */
+.product-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product h3 {
+    color: #212529;
+    border-bottom: none;
+    padding-bottom: 0;
+    font-size: 1.2em;
+    margin-bottom: 8px;
+}
+
+/* تنسيق عرض التصنيف داخل الكارت */
+.product-category {
+    font-size: 0.7em;
+    font-weight: normal;
+    color: #6c757d;
+    background-color: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.product p {
+    color: #555;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    line-height: 1.5;
+    height: calc(0.9em * 1.5 * 3); /* قص النص بعد 3 أسطر */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    flex-grow: 1;
+}
+
+/* --- 7. تنسيق السعر وزر التفاصيل --- */
+
+.product .price {
+    font-size: 1.3em;
+    color: #008080;
+    font-weight: 700;
+    text-align: right;
+    margin-top: 15px;
+}
+
+.details-btn {
+    display: block;
+    width: fit-content;
+    margin-top: 10px;
+    margin-right: 0;
+    margin-left: auto; /* محاذاة لليمين */
+    background-color: #6c757d;
+    color: white;
+    padding: 6px 15px;
+    font-size: 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+}
+.details-btn:hover {
+    background-color: #5a6268;
+}
+
+/* --- 8. ستايل زر اطلب الآن --- */
+.order-btn {
+    display: block;
+    background-color: #008080;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 15px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.order-btn:hover {
+    background-color: #006666;
+}
+
+/* --- (اختياري) تنسيق الروابط المضافة للصورة والعنوان --- */
+.product-image-link { display: block; text-decoration: none; }
+.product-title-link { text-decoration: none; color: inherit; transition: color 0.3s; }
+.product-title-link:hover { color: #008080; }
+/* --- نهاية التنسيقات الاختيارية --- */
+
+
+/* --- 9. تنسيق المتجاوب (Mobile Responsive) --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin-top: 0;
+        margin-bottom: 10px;
+        max-width: 100%;
+        border-radius: 0;
+    }
+
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .search-container {
+        order: 3;
+        width: 100%;
+        margin: 15px 0 0 0;
+    }
+
+    nav {
+        order: 2;
+        width: 100%;
+    }
+
+    .logo {
+        order: 1;
+        margin-bottom: 10px;
+    }
+
+
+    nav ul {
+        justify-content: center;
+        width: 100%;
+        gap: 15px;
+    }
+    nav a {
+        font-size: 16px;
+    }
+
+    /* تعديل تنسيق فلتر التصنيف على الموبايل */
+    .category-filter-container {
+        padding: 10px;
+    }
+    #category-search {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+    .category-checkbox-list {
+        max-height: 80px;
+        gap: 10px;
+    }
+    .category-item label {
+        font-size: 13px;
+    }
+
+    #products-list {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    h2 {
+        font-size: 1.6em;
+    }
+
+    .product-card-swiper {
+        height: 180px;
+    }
+}
+/* شاشات أصغر جداً */
+@media (max-width: 480px) {
+     #products-list {
+        grid-template-columns: 1fr;
+    }
+    .product h3 {
+        font-size: 1.1em;
+    }
+     .product .price {
+        font-size: 1.2em;
+    }
+     .details-btn {
+        font-size: 12px;
+        padding: 4px 8px;
+     }
+      /* تعديل فلتر التصنيف */
+     .category-checkbox-list {
+         max-height: 60px;
+         gap: 8px;
+     }
+     .category-item label {
+         font-size: 12px;
+     }
+     .category-item input[type="checkbox"]{
+         width: 14px; height: 14px;
+     }
+     .category-item input[type="checkbox"]:checked::after{
+          font-size: 10px; left: 2px;
+     }
+}
+
+/* مكان فارغ للصورة إذا لم يتم تحميلها */
+.no-image-placeholder {
+    width: 100%;
+    height: 200px;
+    background-color: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+}
+.no-image-placeholder::before {
+    content: "لا توجد صورة";
+}
+/* تعديل ارتفاع المكان الفارغ على الموبايل */
+@media (max-width: 768px) {
+    .no-image-placeholder {
+        height: 180px;
+    }
+}

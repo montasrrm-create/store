@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* يمكنك إضافة تنسيقات خاصة هنا إذا أردت */
+        .about-content {
+            padding: 20px;
+            background-color: #fff; /* خلفية بيضاء للمحتوى */
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            line-height: 1.8; /* زيادة المسافة بين السطور */
+            font-size: 1.1em; /* تكبير الخط قليلاً */
+        }
+        .about-content h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #008080;
+        }
+        .about-content p {
+            margin-bottom: 15px;
+        }
+        .about-content ul {
+            list-style: disc; /* استخدام نقاط للقائمة */
+            margin-right: 20px; /* هامش لليمين للقائمة */
+            margin-bottom: 15px;
+        }
+    </style>
+
+    <title>نبذة عنا - Art Vision Decoration</title>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <a href="index.html">
+                <img src="media/logo.png" alt="شعار المتجر" class="logo">
+            </a>
+            <div class="search-container">
+                <input type="search" id="product-search" placeholder="ابحث عن منتج...">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">المنتجات</a></li>
+                    <li><a href="about.html" class="active">نبذة عنا</a></li> <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="about-content">
+            <h1>نبذة عن Art Vision Decoration</h1>
+            <p>
+                رؤية فنية لتقطيب متكامل Art Vision Decoration.
+            </p>
+            <ul>
+                <li>8 سنوات تصميم، اشراف، تنفيذ و توريد خامات.</li>
+            </ul>
+            <p>
+                نحن متخصصون في Home decor - Home improvement.
+            </p>
+            </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // كود بسيط لربط البحث (اختياري)
+        const searchInput = document.getElementById('product-search');
+        if (searchInput) {
+            searchInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    // توجيه المستخدم لصفحة المنتجات مع تمرير قيمة البحث
+                    window.location.href = `index.html?search=${encodeURIComponent(searchInput.value)}`;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

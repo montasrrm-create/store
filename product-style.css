@@ -1,0 +1,244 @@
+/* product-style.css - (النسخة النهائية الكاملة - مع تنسيق المنتجات ذات الصلة) */
+
+/* رابط العودة */
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #008080;
+    text-decoration: none;
+    font-weight: 700;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* --- تنسيق Swiper Slider --- */
+.swiper {
+    width: 100%;
+    height: 450px; /* يمكنك تعديل الارتفاع كما تريد */
+    border-radius: 10px;
+    margin-bottom: 25px;
+    background-color: #f0f0f0; /* لون خلفية احتياطي */
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #f0f0f0; /* لون للخلفية في حالة الفراغات */
+    /* توسيط الصورة داخل السلايد */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide img,
+.swiper-slide video {
+    display: block;
+    object-fit: contain; /* عرض الصورة كاملة */
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+}
+
+/* تنسيق أسهم التنقل */
+.swiper-button-next,
+.swiper-button-prev {
+    color: #008080; /* لون السهم */
+}
+/* تصغير حجم الأسهم قليلًا (اختياري) */
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-size: 24px !important;
+    font-weight: 900;
+}
+
+/* تنسيق نقاط التنقل (الدائرية بالأسفل) */
+.swiper-pagination-bullet {
+    background-color: #ccc; /* لون النقاط غير النشطة */
+    opacity: 1;
+}
+.swiper-pagination-bullet-active {
+    background-color: #008080; /* لون النقطة النشطة */
+}
+/* --- نهاية تنسيق Swiper --- */
+
+
+/* السعر (كبير) */
+.product-price-full {
+    font-size: 2em;
+    font-weight: 700;
+    color: #008080;
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+/* (جديد) تنسيق عرض التصنيف (اختياري) */
+.product-category-full {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 20px;
+    text-align: right;
+    font-weight: bold;
+}
+
+/* الوصف (كامل) */
+.product-description-full h3 {
+    font-size: 1.5em;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.product-description-full p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #444;
+}
+
+/* زر الطلب (كبير) */
+.order-btn-full {
+    display: block;
+    width: 100%;
+    background-color: #008080;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2em;
+    border-radius: 10px;
+    transition: background-color 0.3s;
+    margin-top: 30px;
+}
+
+.order-btn-full:hover {
+    background-color: #006666;
+}
+
+/* --- ✅ تنسيق قسم المنتجات ذات الصلة --- */
+
+.section-divider {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 40px 0; /* مسافات فوق وتحت الخط */
+}
+
+#related-products h2 {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.related-products-grid {
+    display: grid;
+    /* شبكة متجاوبة للكروت المصغرة */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px; /* مسافة بين الكروت */
+}
+
+/* تنسيق كارت المنتج المصغر */
+.related-product-card {
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background-color: #fff;
+    overflow: hidden;
+    text-decoration: none; /* إزالة خط الرابط */
+    color: inherit; /* استخدام لون النص الافتراضي */
+    transition: box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.related-product-card:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+.related-product-card img {
+    width: 100%;
+    height: 150px; /* ارتفاع ثابت لصورة الكارت المصغر */
+    object-fit: contain; /* عرض الصورة كاملة */
+    background-color: #f8f9fa; /* خلفية بسيطة للفراغات */
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+.related-no-image { /* تنسيق المكان الفارغ للصورة */
+     width: 100%;
+     height: 150px;
+     background-color: #f0f0f0;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: #ccc;
+     font-size: 0.9em;
+     border-bottom: 1px solid #eee;
+}
+.related-no-image::before{
+    content:"لا توجد صورة";
+}
+
+
+.related-product-info {
+    padding: 10px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.related-product-info h4 {
+    font-size: 1em;
+    margin-bottom: 5px;
+    color: #212529;
+    /* قص اسم المنتج الطويل */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.related-product-price {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #008080;
+    margin-top: 5px;
+}
+/* --- نهاية تنسيق المنتجات ذات الصلة --- */
+
+/* --- تنسيق متجاوب إضافي لصفحة المنتج --- */
+@media (max-width: 768px) {
+    .swiper {
+        height: 350px; /* تقليل ارتفاع السلايدر على الموبايل */
+    }
+    .product-price-full {
+        font-size: 1.8em; /* تصغير السعر قليلاً */
+    }
+    .product-description-full h3 {
+        font-size: 1.3em;
+    }
+     .product-description-full p {
+        font-size: 1em;
+    }
+     .order-btn-full {
+        font-size: 1.1em;
+        padding: 12px 15px;
+    }
+     #related-products h2 {
+        font-size: 1.5em;
+     }
+     .related-products-grid {
+        /* عرض كرتين في الصف على الشاشات المتوسطة */
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+     }
+}
+
+@media (max-width: 480px) {
+    .swiper {
+        height: 300px; /* تقليل إضافي للارتفاع */
+    }
+    .related-products-grid {
+        /* عمود واحد على الشاشات الصغيرة جداً */
+        grid-template-columns: 1fr;
+     }
+}
